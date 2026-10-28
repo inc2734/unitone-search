@@ -33,4 +33,11 @@ module.exports = [
 			eqeqeq: [ 'error', 'allow-null' ],
 		},
 	},
+	{
+		files: [ 'tests/js/**/*.test.mjs' ],
+		rules: {
+			// These tests use Node.js's built-in test runner.
+			'vitest/no-import-node-test': 'off',
+		},
+	},
 ];
