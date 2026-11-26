@@ -27,6 +27,8 @@ $max = $attributes['max'] && preg_match( '|^' . $pattern . '$|', $attributes['ma
 	? $attributes['max']
 	: false;
 
+$start_id      = wp_unique_id( 'unitone-search-period-start-' );
+$end_id        = wp_unique_id( 'unitone-search-period-end-' );
 $block_wrapper = get_block_wrapper_attributes( array( 'class' => 'unitone-search-period-search unitone-search-fieldset' ) );
 ?>
 
@@ -39,12 +41,12 @@ $block_wrapper = get_block_wrapper_attributes( array( 'class' => 'unitone-search
 
 	<div class="unitone-search-period-search__content unitone-search-fieldset__content">
 		<div class="unitone-search-period-search__start">
-			<label for="unitone-search-period-start" class="screen-reader-text"><?php esc_html_e( 'Start date', 'unitone-search' ); ?></label>
+			<label for="<?php echo esc_attr( $start_id ); ?>" class="screen-reader-text"><?php esc_html_e( 'Start date', 'unitone-search' ); ?></label>
 			<div class="unitone-search-date-control">
 				<input
 					type="<?php echo esc_attr( $attributes['controlType'] ); ?>"
 					class="unitone-search-form-control"
-					id="unitone-search-period-start"
+					id="<?php echo esc_attr( $start_id ); ?>"
 					name="unitone-search-period-start"
 					pattern="<?php echo esc_attr( $pattern ); ?>"
 					value="<?php echo esc_attr( $http_start ); ?>"
@@ -58,12 +60,12 @@ $block_wrapper = get_block_wrapper_attributes( array( 'class' => 'unitone-search
 			<?php esc_html_e( '〜', 'unitone-search' ); ?>
 		</div>
 		<div class="unitone-search-period-search__end">
-			<label for="unitone-search-period-end" class="screen-reader-text"><?php esc_html_e( 'End date', 'unitone-search' ); ?></label>
+			<label for="<?php echo esc_attr( $end_id ); ?>" class="screen-reader-text"><?php esc_html_e( 'End date', 'unitone-search' ); ?></label>
 			<div class="unitone-search-date-control">
 				<input
 					type="<?php echo esc_attr( $attributes['controlType'] ); ?>"
 					class="unitone-search-form-control"
-					id="unitone-search-period-end"
+					id="<?php echo esc_attr( $end_id ); ?>"
 					name="unitone-search-period-end"
 					pattern="<?php echo esc_attr( $pattern ); ?>"
 					value="<?php echo esc_attr( $http_end ); ?>"

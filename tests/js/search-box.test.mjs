@@ -19,7 +19,7 @@ const formMarkup = ( id ) => `
 		<input type="hidden" name="unitone-search" value="123">
 		<input type="hidden" name="unitone-search-post-meta[price][compare]" value="&gt;=">
 		<input type="hidden" name="unitone-search-post-meta[price][type]" value="numeric">
-		<button type="button" id="unitone-search-clear">Clear Filter</button>
+		<button type="button" class="unitone-search-search-box__clear">Clear Filter</button>
 	</form>`;
 
 async function initialize( markup, run ) {
@@ -88,7 +88,7 @@ test( 'handles pages without a search form or a clear button', async () => {
 	] ) {
 		await initialize( markup, ( document ) => {
 			assert.equal(
-				document.querySelector( '#unitone-search-clear' ),
+				document.querySelector( '.unitone-search-search-box__clear' ),
 				null
 			);
 		} );

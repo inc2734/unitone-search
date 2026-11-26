@@ -1,7 +1,9 @@
 document.addEventListener( 'DOMContentLoaded', () => {
 	const forms = document.querySelectorAll( '.unitone-search-search-box' );
 	[].slice.call( forms ).forEach( ( form ) => {
-		const clearButton = form.querySelector( '#unitone-search-clear' );
+		const clearButton = form.querySelector(
+			'.unitone-search-search-box__clear'
+		);
 		if ( !! clearButton ) {
 			clearButton.addEventListener( 'click', () => {
 				[].slice
