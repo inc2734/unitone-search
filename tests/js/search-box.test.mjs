@@ -17,6 +17,8 @@ const formMarkup = ( id ) => `
 		<input type="date" name="start" value="2026-10-01">
 		<input type="hidden" name="post_type" value="post">
 		<input type="hidden" name="unitone-search" value="123">
+		<input type="hidden" name="unitone-search-post-meta[price][compare]" value="&gt;=">
+		<input type="hidden" name="unitone-search-post-meta[price][type]" value="numeric">
 		<button type="button" id="unitone-search-clear">Clear Filter</button>
 	</form>`;
 
@@ -43,7 +45,7 @@ async function initialize( markup, run ) {
 	}
 }
 
-test( 'clears filters while preserving the search form identifiers', async () => {
+test( 'clears filters while preserving hidden search settings', async () => {
 	await initialize( formMarkup( 'first' ), ( document ) => {
 		const form = document.querySelector( '#first' );
 		form.querySelector( 'button' ).click();
@@ -54,6 +56,14 @@ test( 'clears filters while preserving the search form identifiers', async () =>
 		assert.equal( form.elements.start.value, '' );
 		assert.equal( form.elements.post_type.value, 'post' );
 		assert.equal( form.elements[ 'unitone-search' ].value, '123' );
+		assert.equal(
+			form.elements[ 'unitone-search-post-meta[price][compare]' ].value,
+			'>='
+		);
+		assert.equal(
+			form.elements[ 'unitone-search-post-meta[price][type]' ].value,
+			'numeric'
+		);
 	} );
 } );
 
