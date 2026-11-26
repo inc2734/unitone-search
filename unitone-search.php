@@ -46,8 +46,6 @@ class Bootstrap {
 	 * Bootstrap.
 	 */
 	public function _bootstrap() {
-		require UNITONE_SEARCH_PATH . '/inc/updater.php';
-
 		$theme = wp_get_theme( get_template() );
 		if ( 'unitone' !== $theme->template ) {
 			add_action(
@@ -64,6 +62,15 @@ class Bootstrap {
 			);
 			return;
 		}
+
+		add_action(
+			'after_setup_theme',
+			function () {
+				if ( class_exists( \Unitone\App\Controller\Manager::class ) ) {
+					require UNITONE_SEARCH_PATH . '/inc/updater.php';
+				}
+			}
+		);
 
 		require UNITONE_SEARCH_PATH . '/inc/i18n.php';
 		require UNITONE_SEARCH_PATH . '/inc/blocks.php';
