@@ -7,7 +7,7 @@ import {
 } from '@wordpress/block-editor';
 
 import { store as coreStore } from '@wordpress/core-data';
-import { PanelBody, SelectControl } from '@wordpress/components';
+import { Notice, PanelBody, SelectControl } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
@@ -21,18 +21,24 @@ export default function ( { attributes, setAttributes, clientId } ) {
 		[ clientId ]
 	);
 
-	const allPostTypes = useSelect( ( select ) => {
-		const { getPostTypes } = select( coreStore );
-
-		const _allPostTypes = getPostTypes( { per_page: -1 } ) || [];
-
-		return _allPostTypes.filter(
-			( type ) =>
-				type.viewable &&
-				! type.hierarchical &&
-				'media' !== type.rest_base
-		);
-	} );
+	const postTypes = useSelect(
+		( select ) => select( coreStore ).getPostTypes( { per_page: -1 } ),
+		[]
+	);
+	const searchablePostTypes = ( postTypes || [] ).filter(
+		( type ) =>
+			type.viewable &&
+			! type.hierarchical &&
+			'media' !== type.rest_base &&
+			( 'post' === type.slug || type.has_archive )
+	);
+	const selectedPostType = postTypes?.find(
+		( type ) => type.slug === relatedPostType
+	);
+	const selectedPostTypeHasNoArchive =
+		selectedPostType &&
+		'post' !== selectedPostType.slug &&
+		! selectedPostType.has_archive;
 
 	const blockProps = useBlockProps( {
 		className: 'unitone-search-search-box',
@@ -70,12 +76,20 @@ export default function ( { attributes, setAttributes, clientId } ) {
 								label: '',
 								value: '',
 							},
-							...allPostTypes.map( ( postType ) => ( {
+							...searchablePostTypes.map( ( postType ) => ( {
 								label: postType.name,
 								value: postType.slug,
 							} ) ),
 						] }
 					/>
+					{ selectedPostTypeHasNoArchive && (
+						<Notice status="warning" isDismissible={ false }>
+							{ __(
+								'The selected post type does not have an archive. Select a different post type.',
+								'unitone-search'
+							) }
+						</Notice>
+					) }
 				</PanelBody>
 			</InspectorControls>
 

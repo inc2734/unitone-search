@@ -220,6 +220,10 @@ msgstr "最大の日付"
 msgid "Post Types to Search For"
 msgstr "検索する投稿タイプ"
 
+#: dist/blocks/search-box/index.js:1
+msgid "The selected post type does not have an archive. Select a different post type."
+msgstr "選択した投稿タイプにはアーカイブがありません。別の投稿タイプを選択してください。"
+
 #: dist/blocks/taxonomy-search/index.js:1
 msgid "Taxonomy"
 msgstr "タクソノミー"
